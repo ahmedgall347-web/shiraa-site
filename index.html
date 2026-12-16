@@ -1,8 +1,8 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>شراع Sheraa</title>
+<title>شراع Shiraa</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="canonical" href="https://shiraa.sa/">
-<link rel="icon" type="image/png" href="img/sheraa-logo.png">
+<link rel="icon" type="image/png" href="img/shiraa-logo.png">
 <meta name="description" content="وكالة شراع للتسويق الرقمي — هوية بصرية، تطوير متاجر ومواقع، سوشيال ميديا، حملات إعلانية، وتحسين محركات البحث في السعودية.">
 <script>document.documentElement.setAttribute("dir","rtl");document.documentElement.setAttribute("lang","ar");</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -399,8 +399,8 @@ footer .brand img{height:30px}
 <header class="top">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="شراع — الرئيسية">
-      <img src="img/sheraa-logo.png" alt="">
-      <div><span>شراع</span><small>SHERAA</small></div>
+      <img src="img/shiraa-logo.png" alt="">
+      <div><span>شراع</span><small>SHIRAA</small></div>
     </a>
     <nav class="links" id="links">
       <a href="#services">خدماتنا</a>
@@ -441,7 +441,7 @@ footer .brand img{height:30px}
     <div class="scene" aria-hidden="true">
       <div class="orbit o1"><div class="pl p1"><span>Meta</span></div><div class="pl p2"><span>Snapchat</span></div></div>
       <div class="orbit o2"><div class="pl p3"><span>TikTok</span></div><div class="pl p4"><span>Google</span></div></div>
-      <div class="sail"><img src="img/sheraa-logo.png" alt=""></div>
+      <div class="sail"><img src="img/shiraa-logo.png" alt=""></div>
       <div class="av a1"><div class="bubble">هوية بصرية ✦</div><img class="face" src="img/p/ghutra.webp" alt="" width="180" height="180"></div>
       <div class="av a2"><div class="bubble">متجرك جاهز!</div><img class="face" src="img/p/hijab.webp" alt="" width="180" height="180"></div>
       <div class="av a3"><div class="bubble">الأول في جوجل</div><img class="face" src="img/p/glasses.webp" alt="" width="180" height="180"></div>
@@ -640,7 +640,7 @@ footer .brand img{height:30px}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><img src="img/sheraa-logo.png" alt=""><div><span style="font-size:18px">شراع</span><small>SHERAA</small></div></a>
+    <a class="brand" href="#top"><img src="img/shiraa-logo.png" alt=""><div><span style="font-size:18px">شراع</span><small>SHIRAA</small></div></a>
     <span>جميع الحقوق محفوظة © <span class="num">2026</span> وكالة شراع للتسويق الرقمي</span>
   </div>
 </footer>
@@ -676,12 +676,13 @@ footer .brand img{height:30px}
   }
 
   // design gallery
+  const NI={'abaya-glam':2,'coffee-world':2,'es57':2,'banbona':1,'bayt-wifaq':1,'cozy':1,'depresso':1,'essensi':1,'frolicia':1}, nOf=k=>NI[k]||3;
   const gal=document.getElementById('gal'), moreBtn=document.getElementById('moreBtn');
   let dCat='all', expanded=false;
   function renderGal(){
     const list=D.filter(d=>dCat==='all'||d[2]===dCat);
     const shown=(dCat==='all'&&!expanded)?list.slice(0,12):list;
-    gal.innerHTML=shown.map(([s,t,c])=>`<button type="button" class="dc" data-s="${s}"><span class="cnt">3 تصاميم</span><div class="cov"><img src="img/d/${s}-1-t.webp" alt="تصميم ${esc(t)}" loading="lazy" width="480" height="480"></div><div class="meta"><b>${esc(t)}</b><span>${CAT[c]}</span></div></button>`).join('');
+    gal.innerHTML=shown.map(([s,t,c])=>`<button type="button" class="dc" data-s="${s}"><span class="cnt">${nOf(s)===1?'تصميم واحد':nOf(s)===2?'تصميمين':'3 تصاميم'}</span><div class="cov"><img src="img/d/${s}-1-t.webp" alt="تصميم ${esc(t)}" loading="lazy" width="480" height="480"></div><div class="meta"><b>${esc(t)}</b><span>${CAT[c]}</span></div></button>`).join('');
     moreBtn.parentElement.hidden=!(dCat==='all'&&!expanded&&list.length>12);
   }
   const cnt=k=>D.filter(d=>k==='all'||d[2]===k).length;
@@ -694,10 +695,11 @@ footer .brand img{height:30px}
     const c=e.target.closest('.dc'); if(!c) return;
     const d=D.find(x=>x[0]===c.dataset.s); let i=0;
     const lb=document.createElement('div'); lb.className='lightbox'; lb.setAttribute('role','dialog'); lb.setAttribute('aria-label',d[1]);
-    lb.innerHTML=`<img alt=""><div class="cap">${esc(d[1])}<span>${CAT[d[2]]}</span></div><div class="lb-dots"><i></i><i></i><i></i></div>
+    lb.innerHTML=`<img alt=""><div class="cap">${esc(d[1])}<span>${CAT[d[2]]}</span></div><div class="lb-dots">${'<i></i>'.repeat(nOf(d[0]))}</div>
       <button type="button" class="lb-x" aria-label="إغلاق">×</button><button type="button" class="lb-nav lb-prev" aria-label="السابق">›</button><button type="button" class="lb-nav lb-next" aria-label="التالي">‹</button>`;
     const img=lb.querySelector('img'), dots=lb.querySelectorAll('.lb-dots i');
-    const go=n=>{i=(n+3)%3;img.src=`img/d/${d[0]}-${i+1}.webp`;img.alt=`${d[1]} — تصميم ${i+1}`;dots.forEach((x,k)=>x.classList.toggle('on',k===i))};
+    const N=nOf(d[0]); if(N<2){lb.querySelectorAll('.lb-nav,.lb-dots').forEach(x=>x.hidden=true)}
+    const go=n=>{i=(n+N)%N;img.src=`img/d/${d[0]}-${i+1}.webp`;img.alt=`${d[1]} — تصميم ${i+1}`;dots.forEach((x,k)=>x.classList.toggle('on',k===i))};
     const close=()=>{lb.remove();document.removeEventListener('keydown',key);c.focus()};
     const key=ev=>{if(ev.key==='Escape')close();if(ev.key==='ArrowLeft')go(i+1);if(ev.key==='ArrowRight')go(i-1)};
     lb.addEventListener('click',ev=>{if(ev.target===lb)close()});
